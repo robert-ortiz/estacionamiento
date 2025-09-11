@@ -51,4 +51,10 @@ describe('Formatear en formato latino', () => {
     expect(resultado.horas).toBe(4);
     expect(resultado.tarifa).toBe(40);
   });
+
+  it('debería cobrar correctamente si cruza diurno y nocturno', () => {
+    const resultado = calcularTarifa('2025-09-10T21:30', '2025-09-11T01:30');
+    expect(resultado.horas).toBe(5);
+    expect(resultado.tarifa).toBe(10 + 6*4);
+  });
 });

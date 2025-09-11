@@ -35,15 +35,30 @@ export function formatearLatino(fecha) {
   return fecha.toLocaleString('es-ES', opciones);
 }
 
-export function calcularTarifa(entrada, salida){
+export function calcularTarifa(entrada, salida) {
   const fechaEntrada = validarFechaHora(entrada);
   const fechaSalida = validarFechaHora(salida);
 
-  const diffMs = fechaSalida - fechaEntrada;
+  let totalHoras = 0;
+  let totalTarifa = 0;
 
-  const horas = Math.ceil(diffMs / (1000 * 60 * 60));
+  let actual = new Date(fechaEntrada);
 
-  const tarifa = horas * 10;
+  while (actual < fechaSalida) {
+    const siguiente = new Date(actual);
+    siguiente.setHours(actual.getHours() + 1);
+    if (siguiente > fechaSalida) {
+      siguiente.setTime(fechaSalida.getTime());
+    }
 
-  return { horas, tarifa };
+    const hora = actual.getHours();
+    const esNocturna = hora >= 22 || hora < 6;
+
+    totalTarifa += esNocturna ? 6 : 10;
+    totalHoras++;
+
+    actual = siguiente;
+  }
+
+  return { horas: totalHoras, tarifa: totalTarifa };
 }

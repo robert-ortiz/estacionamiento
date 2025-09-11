@@ -76,12 +76,12 @@
     "conclusion": "failure"
   },
   {
-    "sha": "HEAD",
+    "sha": "ddecc2bf56789b8bf6b4fa428b0e60172cd726ae",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T04:38:48.000Z",
       "message": "feat:calcular tarifa base a 10bs por hora",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/ddecc2bf56789b8bf6b4fa428b0e60172cd726ae"
     },
     "stats": {
       "total": 14,
@@ -92,6 +92,25 @@
     "coverage": 100,
     "test_count": 10,
     "failed_tests": 1,
+    "conclusion": "failure"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T04:55:00.000Z",
+      "message": "feat:aplicar tarifa nocturna",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 33,
+      "additions": 27,
+      "deletions": 6,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 11,
+    "failed_tests": 3,
     "conclusion": "failure"
   }
 ]
