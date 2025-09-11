@@ -19,12 +19,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "168249cdbf4f91cb213cd480ac4a501b6f46e67c",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T03:52:25.000Z",
       "message": "feat: validar qu la hora de salida no sea anterior a la hora de entrada",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/168249cdbf4f91cb213cd480ac4a501b6f46e67c"
     },
     "stats": {
       "total": 78,
@@ -36,5 +36,24 @@
     "test_count": 7,
     "failed_tests": 0,
     "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T04:29:46.000Z",
+      "message": "refactor: mejora del codigo",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 82,
+      "additions": 43,
+      "deletions": 39,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 8,
+    "failed_tests": 1,
+    "conclusion": "failure"
   }
 ]

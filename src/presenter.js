@@ -1,4 +1,4 @@
-import { validarConsistenciaHoras } from './funciones.js';
+import { validarConsistenciaHoras, formatearLatino } from './funciones.js';
 
 const form = document.getElementById('form');
 const entradaInput = document.getElementById('entrada');
@@ -11,7 +11,13 @@ form.addEventListener('submit', (event) => {
   try {
     validarConsistenciaHoras(entradaInput.value, salidaInput.value);
 
-    div.innerHTML = '<p>Fechas válidas y consistentes ✅</p>';
+    const entrada = new Date(entradaInput.value);
+    const salida = new Date(salidaInput.value);
+
+    div.innerHTML =
+      '<p>Entrada: ' + formatearLatino(entrada) + '</p>' +
+      '<p>Salida: ' + formatearLatino(salida) + '</p>' +
+      '<p style="color:green;">Fechas válidas y consistentes ✅</p>';
   } catch (error) {
     div.innerHTML = '<p style="color:red;">' + error.message + '</p>';
   }
