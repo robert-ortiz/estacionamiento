@@ -1,4 +1,4 @@
-import { validarFechaHora, validarConsistenciaHoras, formatearLatino } from './funciones.js';
+import { validarFechaHora, validarConsistenciaHoras, formatearLatino,calcularTarifa } from './funciones.js';
 
 describe('Validar formato de fecha y hora con datetime-local', () => {
   it('debería aceptar una fecha válida', () => {
@@ -38,5 +38,17 @@ describe('Formatear en formato latino', () => {
   it('debería devolver DD/MM/YYYY, HH:mm en 24h', () => {
     const fecha = new Date('2025-09-10T14:30');
     expect(formatearLatino(fecha)).toMatch(/10\/09\/2025, 14:30/);
+  });
+
+   it('debería redondear hacia arriba fracciones de hora', () => {
+    const resultado = calcularTarifa('2025-09-10T14:00', '2025-09-10T15:10');
+    expect(resultado.horas).toBe(2);
+    expect(resultado.tarifa).toBe(20);
+  });
+
+  it('debería permitir cruce de medianoche', () => {
+    const resultado = calcularTarifa('2025-09-10T22:00', '2025-09-11T01:30');
+    expect(resultado.horas).toBe(4);
+    expect(resultado.tarifa).toBe(40);
   });
 });

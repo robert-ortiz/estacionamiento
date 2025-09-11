@@ -57,12 +57,12 @@
     "conclusion": "failure"
   },
   {
-    "sha": "HEAD",
+    "sha": "ff3d6841657fe923658bdc40621b2a83b48a3f5e",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T04:36:58.000Z",
       "message": "feat:calcular tarifa base a 10bs por hora",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/ff3d6841657fe923658bdc40621b2a83b48a3f5e"
     },
     "stats": {
       "total": 21,
@@ -72,6 +72,25 @@
     },
     "coverage": 68.42,
     "test_count": 8,
+    "failed_tests": 1,
+    "conclusion": "failure"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T04:38:48.000Z",
+      "message": "feat:calcular tarifa base a 10bs por hora",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 14,
+      "additions": 13,
+      "deletions": 1,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 10,
     "failed_tests": 1,
     "conclusion": "failure"
   }
