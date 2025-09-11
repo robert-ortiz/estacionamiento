@@ -3,12 +3,20 @@ import { validarConsistenciaHoras, formatearLatino, calcularTarifa, calcularTari
 const form = document.getElementById('form');
 const entradaInput = document.getElementById('entrada');
 const salidaInput = document.getElementById('salida');
+const ticketPerdidoInput = document.getElementById('ticket-perdido'); // checkbox nuevo
 const div = document.getElementById('result');
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
 
   try {
+    // Si el ticket está perdido, tarifa fija
+    if (ticketPerdidoInput.checked) {
+      div.innerHTML = '<p style="color:orange;">Tarifa por ticket perdido: Bs 80.00</p>';
+      return;
+    }
+
+    // Caso normal: validar horas y calcular tarifa
     validarConsistenciaHoras(entradaInput.value, salidaInput.value);
 
     const entrada = new Date(entradaInput.value);

@@ -152,17 +152,36 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "0846e9863f23a1fe23f1bcdd7957e6bb06306be1",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T05:48:58.000Z",
       "message": "feat:redondeo monetario a dos decimales",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/0846e9863f23a1fe23f1bcdd7957e6bb06306be1"
     },
     "stats": {
       "total": 114,
       "additions": 77,
       "deletions": 37,
+      "date": "2025-09-11"
+    },
+    "coverage": 73.33,
+    "test_count": 13,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T05:55:36.000Z",
+      "message": "feat:agregacion de tarifa reemplazada por ticket perdido",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 30,
+      "additions": 22,
+      "deletions": 8,
       "date": "2025-09-11"
     },
     "coverage": 73.33,

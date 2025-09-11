@@ -7,17 +7,23 @@
     <h1>Calculadora de Tarifas</h1>
 
     <form id="form" novalidate>
-      <label for="entrada">Hora de entrada</label>
-      <input id="entrada" name="entrada" type="datetime-local" required />
+  <label for="entrada">Hora de entrada</label>
+  <input id="entrada" name="entrada" type="datetime-local" required />
 
-      <label for="salida">Hora de salida</label>
-      <input id="salida" name="salida" type="datetime-local" required />
+  <label for="salida">Hora de salida</label>
+  <input id="salida" name="salida" type="datetime-local" required />
 
-      <div id="form-errors"></div>
+  <label for="ticket-perdido">
+    <input type="checkbox" id="ticket-perdido" name="ticket-perdido" />
+    Ticket perdido
+  </label>
 
-      <button id="btn-calc" type="submit">Calcular</button>
-      <button id="btn-reset" type="reset">Reiniciar</button>
-    </form>
+  <div id="form-errors"></div>
+
+  <button id="btn-calc" type="submit">Calcular</button>
+  <button id="btn-reset" type="reset">Reiniciar</button>
+</form>
+
 
     <section id="result-section">
       <h2>Resultado</h2>
