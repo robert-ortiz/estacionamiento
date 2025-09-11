@@ -114,12 +114,12 @@
     "conclusion": "failure"
   },
   {
-    "sha": "HEAD",
+    "sha": "0430401499278de4344213aea914212e176978c1",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T05:21:45.000Z",
       "message": "feat:aplicar tope maximo de 50bs diarios",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/0430401499278de4344213aea914212e176978c1"
     },
     "stats": {
       "total": 47,
@@ -131,5 +131,24 @@
     "test_count": 11,
     "failed_tests": 2,
     "conclusion": "failure"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T05:29:47.000Z",
+      "message": "feat:desglose de cobro por dia",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 86,
+      "additions": 63,
+      "deletions": 23,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 10,
+    "failed_tests": 0,
+    "conclusion": "success"
   }
 ]

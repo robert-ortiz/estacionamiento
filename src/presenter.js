@@ -1,4 +1,4 @@
-import { validarConsistenciaHoras, formatearLatino, calcularTarifa } from './funciones.js';
+import { validarConsistenciaHoras, formatearLatino, calcularTarifa, calcularTarifaDesglose } from './funciones.js';
 
 const form = document.getElementById('form');
 const entradaInput = document.getElementById('entrada');
@@ -15,13 +15,23 @@ form.addEventListener('submit', (event) => {
     const salida = new Date(salidaInput.value);
 
     const { horas, tarifa } = calcularTarifa(entradaInput.value, salidaInput.value);
+    const desglose = calcularTarifaDesglose(entradaInput.value, salidaInput.value);
 
-    div.innerHTML =
-      '<p>Entrada: ' + formatearLatino(entrada) + '</p>' +
-      '<p>Salida: ' + formatearLatino(salida) + '</p>' +
-      '<p style="color:green;">Fechas válidas y consistentes ✅</p>' +
-      `<p>Horas redondeadas: ${horas}</p>` +
-      `<p>Tarifa a pagar: Bs ${tarifa.toFixed(2)}</p>`;
+    let html = '<p>Entrada: ' + formatearLatino(entrada) + '</p>' +
+               '<p>Salida: ' + formatearLatino(salida) + '</p>' +
+               '<p style="color:green;">Fechas válidas y consistentes ✅</p>' +
+               '<h3>Desglose por día:</h3><ul>';
+
+    desglose.forEach(d => {
+      html += `<li>${d.fecha}: ${d.horas} horas → Bs ${d.tarifa.toFixed(2)}</li>`;
+    });
+
+    html += '</ul>';
+    html += `<p><strong>Total horas:</strong> ${horas}</p>`;
+    html += `<p><strong>Total a pagar:</strong> Bs ${tarifa.toFixed(2)}</p>`;
+
+    div.innerHTML = html;
+
   } catch (error) {
     div.innerHTML = '<p style="color:red;">' + error.message + '</p>';
   }

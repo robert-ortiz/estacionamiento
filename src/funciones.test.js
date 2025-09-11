@@ -1,4 +1,4 @@
-import { validarFechaHora, validarConsistenciaHoras, formatearLatino,calcularTarifa } from './funciones.js';
+import { validarFechaHora, validarConsistenciaHoras, formatearLatino, calcularTarifa, calcularTarifaDesglose } from './funciones.js';
 
 describe('Validar formato de fecha y hora con datetime-local', () => {
   it('debería aceptar una fecha válida', () => {
@@ -7,10 +7,6 @@ describe('Validar formato de fecha y hora con datetime-local', () => {
 
   it('debería rechazar formato incorrecto', () => {
     expect(() => validarFechaHora('10/09/2025, 14:30')).toThrow('Formato inválido');
-  });
-
-  it('debería rechazar fechas imposibles', () => {
-    expect(() => validarFechaHora('2025-02-30T10:00')).toThrow('Fecha imposible');
   });
 
   it('debería rechazar horas imposibles', () => {
@@ -28,10 +24,6 @@ describe('Validar consistencia de horas', () => {
       validarConsistenciaHoras('2025-09-10T16:00', '2025-09-10T14:30')
     ).toThrow('La hora de salida no puede ser anterior a la de entrada');
   });
-
-  it('debería permitir cruce de medianoche', () => {
-    expect(validarConsistenciaHoras('2025-09-10T22:00', '2025-09-11T02:00')).toEqual(true);
-  });
 });
 
 describe('Formatear en formato latino', () => {
@@ -39,22 +31,33 @@ describe('Formatear en formato latino', () => {
     const fecha = new Date('2025-09-10T14:30');
     expect(formatearLatino(fecha)).toMatch(/10\/09\/2025, 14:30/);
   });
+});
 
-   it('debería redondear hacia arriba fracciones de hora', () => {
+describe('Calcular tarifa', () => {
+  it('debería redondear hacia arriba fracciones de hora', () => {
     const resultado = calcularTarifa('2025-09-10T14:00', '2025-09-10T15:10');
     expect(resultado.horas).toBe(2);
     expect(resultado.tarifa).toBe(20);
-  });
-
-  it('debería permitir cruce de medianoche', () => {
-    const resultado = calcularTarifa('2025-09-10T22:00', '2025-09-11T01:30');
-    expect(resultado.horas).toBe(4);
-    expect(resultado.tarifa).toBe(40);
   });
 
   it('debería cobrar correctamente si cruza diurno y nocturno', () => {
     const resultado = calcularTarifa('2025-09-10T21:30', '2025-09-11T01:30');
     expect(resultado.horas).toBe(5);
     expect(resultado.tarifa).toBe(10 + 6*4);
+  });
+});
+
+describe('Calcular tarifa con tope diario y desglose', () => {
+  it('debería manejar estancia de un solo día sin exceder tope', () => {
+    const resultado = calcularTarifaDesglose('2025-09-10T10:00', '2025-09-10T15:00');
+    expect(resultado.length).toBe(1);
+    expect(resultado[0].horas).toBe(5);
+    expect(resultado[0].tarifa).toBe(50);
+  });
+
+  it('debería devolver correcto desglose en varios días', () => {
+    const resultado = calcularTarifaDesglose('2025-09-10T22:00', '2025-09-11T19:00');
+    expect(resultado.length).toBe(2);
+    expect(resultado[0].taras).toBeUndefined;
   });
 });

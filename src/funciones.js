@@ -89,3 +89,30 @@ export function calcularTarifa(entrada, salida) {
   return { horas: totalHoras, tarifa: totalTarifa };
 }
 
+export function calcularTarifaDesglose(entrada, salida) {
+  const fechaEntrada = validarFechaHora(entrada);
+  const fechaSalida = validarFechaHora(salida);
+
+  let actual = new Date(fechaEntrada);
+  const desglose = [];
+
+  while (actual < fechaSalida) {
+    const finDia = new Date(actual);
+    finDia.setHours(23, 59, 59, 999);
+    if (finDia > fechaSalida) {
+        finDia.setTime(fechaSalida.getTime());
+      }
+    const { horas, tarifa } = calcularTarifaDia(actual, finDia);
+
+    desglose.push({
+      fecha: actual.toLocaleDateString('es-ES'),
+      horas,
+      tarifa
+    });
+
+    actual = new Date(finDia);
+    actual.setMilliseconds(actual.getMilliseconds() + 1);
+  }
+
+  return desglose;
+}
