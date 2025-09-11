@@ -38,12 +38,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "d24b9eb336ef6f41dd48f4f336f1bd2796d07393",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T04:29:46.000Z",
       "message": "refactor: mejora del codigo",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/d24b9eb336ef6f41dd48f4f336f1bd2796d07393"
     },
     "stats": {
       "total": 82,
@@ -52,6 +52,25 @@
       "date": "2025-09-11"
     },
     "coverage": 100,
+    "test_count": 8,
+    "failed_tests": 1,
+    "conclusion": "failure"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T04:36:58.000Z",
+      "message": "feat:calcular tarifa base a 10bs por hora",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 21,
+      "additions": 19,
+      "deletions": 2,
+      "date": "2025-09-11"
+    },
+    "coverage": 68.42,
     "test_count": 8,
     "failed_tests": 1,
     "conclusion": "failure"

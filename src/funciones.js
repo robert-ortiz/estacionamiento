@@ -34,3 +34,16 @@ export function formatearLatino(fecha) {
   };
   return fecha.toLocaleString('es-ES', opciones);
 }
+
+export function calcularTarifa(entrada, salida){
+  const fechaEntrada = validarFechaHora(entrada);
+  const fechaSalida = validarFechaHora(salida);
+
+  const diffMs = fechaSalida - fechaEntrada;
+
+  const horas = Math.ceil(diffMs / (1000 * 60 * 60));
+
+  const tarifa = horas * 10;
+
+  return { horas, tarifa };
+}
