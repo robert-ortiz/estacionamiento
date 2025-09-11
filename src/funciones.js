@@ -33,34 +33,8 @@ export function formatearLatino(fecha) {
     hour12: false
   };
   return fecha.toLocaleString('es-ES', opciones);
-
-}export function calcularTarifaDia(entrada, salida) {
-  let totalHoras = 0;
-  let tarifaDia = 0;
-
-  let actual = new Date(entrada);
-
-  while (actual < salida) {
-    const siguiente = new Date(actual);
-    siguiente.setHours(actual.getHours() + 1);
-    if (siguiente > salida) {
-      siguiente.setTime(salida.getTime());
-    }
-
-    const hora = actual.getHours();
-    const esNocturna = hora >= 22 || hora < 6;
-
-    tarifaDia += esNocturna ? 6 : 10;
-    totalHoras++;
-
-    actual = siguiente;
-  }
-
-  if (tarifaDia > 50) {
-    tarifaDia = 50;
-  }
-  return { horas: totalHoras, tarifa: tarifaDia };
 }
+
 // Redondea un número a dos decimales tipo financiero
 export function redondearMoneda(valor) {
   return Math.round(valor * 100) / 100;
@@ -92,35 +66,30 @@ export function calcularTarifaDesglose(entradaStr, salidaStr) {
   let actual = new Date(entrada);
 
   while (actual < salida) {
-    // fin del día calendario (23:59)
     const finDia = new Date(actual);
     finDia.setHours(23, 59, 59, 999);
 
-    // no pasarse del final real
     const finIntervalo = finDia < salida ? finDia : salida;
 
-    // calcular horas y redondear
     const horas = Math.ceil((finIntervalo - actual) / (1000 * 60 * 60));
-    let tarifa = 0;
+    let tarifaAntesTope = 0;
 
     for (let i = 0; i < horas; i++) {
       const horaActual = new Date(actual.getTime() + i * 60 * 60 * 1000);
       const h = horaActual.getHours();
-      tarifa += (h >= 22 || h < 6) ? 6 : 10;
+      tarifaAntesTope += (h >= 22 || h < 6) ? 6 : 10;
     }
 
-    // aplicar tope diario Bs 50
-    if (tarifa > 50) {
-      tarifa = 50;
-    }
+    const tarifa = tarifaAntesTope > 50 ? 50 : tarifaAntesTope;
+
     desglose.push({
       fecha: actual.toLocaleDateString('es-ES'),
       horas,
+      tarifaAntesTope: redondearMoneda(tarifaAntesTope),
       tarifa: redondearMoneda(tarifa)
     });
 
-    // pasar al siguiente día
-    actual = new Date(finDia.getTime() + 1); // +1 ms para pasar al siguiente día
+    actual = new Date(finDia.getTime() + 1);
   }
 
   return desglose;

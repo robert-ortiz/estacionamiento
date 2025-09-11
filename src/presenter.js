@@ -16,7 +16,7 @@ form.addEventListener('submit', (event) => {
       return;
     }
 
-    // Caso normal: validar horas y calcular tarifa
+    // Validar horas y consistencia
     validarConsistenciaHoras(entradaInput.value, salidaInput.value);
 
     const entrada = new Date(entradaInput.value);
@@ -28,10 +28,15 @@ form.addEventListener('submit', (event) => {
     let html = '<p>Entrada: ' + formatearLatino(entrada) + '</p>' +
                '<p>Salida: ' + formatearLatino(salida) + '</p>' +
                '<p style="color:green;">Fechas válidas y consistentes ✅</p>' +
-               '<h3>Desglose por día:</h3><ul>';
+               '<h3>Desglose detallado por día:</h3><ul>';
 
     desglose.forEach(d => {
-      html += `<li>${d.fecha}: ${d.horas} horas → Bs ${d.tarifa.toFixed(2)}</li>`;
+      html += `<li>
+        <strong>${d.fecha}</strong>:<br>
+        Horas calculadas: ${d.horas}h<br>
+        Tarifa antes de tope: Bs ${d.tarifaAntesTope.toFixed(2)}<br>
+        Tarifa aplicada (tope diario): Bs ${d.tarifa.toFixed(2)}
+      </li>`;
     });
 
     html += '</ul>';
