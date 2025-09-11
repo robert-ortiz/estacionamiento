@@ -95,12 +95,12 @@
     "conclusion": "failure"
   },
   {
-    "sha": "HEAD",
+    "sha": "baac40113fc5a2016c82733dba44b003b2d11bfa",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T04:55:00.000Z",
       "message": "feat:aplicar tarifa nocturna",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/baac40113fc5a2016c82733dba44b003b2d11bfa"
     },
     "stats": {
       "total": 33,
@@ -111,6 +111,25 @@
     "coverage": 100,
     "test_count": 11,
     "failed_tests": 3,
+    "conclusion": "failure"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T05:21:45.000Z",
+      "message": "feat:aplicar tope maximo de 50bs diarios",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 47,
+      "additions": 37,
+      "deletions": 10,
+      "date": "2025-09-11"
+    },
+    "coverage": 97.78,
+    "test_count": 11,
+    "failed_tests": 2,
     "conclusion": "failure"
   }
 ]

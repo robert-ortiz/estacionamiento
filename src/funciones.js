@@ -33,6 +33,33 @@ export function formatearLatino(fecha) {
     hour12: false
   };
   return fecha.toLocaleString('es-ES', opciones);
+
+}export function calcularTarifaDia(entrada, salida) {
+  let totalHoras = 0;
+  let tarifaDia = 0;
+
+  let actual = new Date(entrada);
+
+  while (actual < salida) {
+    const siguiente = new Date(actual);
+    siguiente.setHours(actual.getHours() + 1);
+    if (siguiente > salida) {
+      siguiente.setTime(salida.getTime());
+    }
+
+    const hora = actual.getHours();
+    const esNocturna = hora >= 22 || hora < 6;
+
+    tarifaDia += esNocturna ? 6 : 10;
+    totalHoras++;
+
+    actual = siguiente;
+  }
+
+  if (tarifaDia > 50) {
+    tarifaDia = 50;
+  }
+  return { horas: totalHoras, tarifa: tarifaDia };
 }
 
 export function calcularTarifa(entrada, salida) {
@@ -45,20 +72,20 @@ export function calcularTarifa(entrada, salida) {
   let actual = new Date(fechaEntrada);
 
   while (actual < fechaSalida) {
-    const siguiente = new Date(actual);
-    siguiente.setHours(actual.getHours() + 1);
-    if (siguiente > fechaSalida) {
-      siguiente.setTime(fechaSalida.getTime());
+    const finDia = new Date(actual);
+    finDia.setHours(23, 59, 59, 999);
+    if (finDia > fechaSalida) {
+      finDia.setTime(fechaSalida.getTime());
     }
+    const { horas, tarifa } = calcularTarifaDia(actual, finDia);
 
-    const hora = actual.getHours();
-    const esNocturna = hora >= 22 || hora < 6;
+    totalHoras += horas;
+    totalTarifa += tarifa;
 
-    totalTarifa += esNocturna ? 6 : 10;
-    totalHoras++;
-
-    actual = siguiente;
+    actual = new Date(finDia);
+    actual.setMilliseconds(actual.getMilliseconds() + 1);
   }
 
   return { horas: totalHoras, tarifa: totalTarifa };
 }
+
