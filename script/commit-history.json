@@ -133,12 +133,12 @@
     "conclusion": "failure"
   },
   {
-    "sha": "HEAD",
+    "sha": "594692906886c831f22a2358b74cbc9cdf4bd6a7",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T05:29:47.000Z",
       "message": "feat:desglose de cobro por dia",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/594692906886c831f22a2358b74cbc9cdf4bd6a7"
     },
     "stats": {
       "total": 86,
@@ -148,6 +148,25 @@
     },
     "coverage": 100,
     "test_count": 10,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T05:48:58.000Z",
+      "message": "feat:redondeo monetario a dos decimales",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 114,
+      "additions": 77,
+      "deletions": 37,
+      "date": "2025-09-11"
+    },
+    "coverage": 73.33,
+    "test_count": 13,
     "failed_tests": 0,
     "conclusion": "success"
   }

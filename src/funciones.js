@@ -61,57 +61,66 @@ export function formatearLatino(fecha) {
   }
   return { horas: totalHoras, tarifa: tarifaDia };
 }
-
-export function calcularTarifa(entrada, salida) {
-  const fechaEntrada = validarFechaHora(entrada);
-  const fechaSalida = validarFechaHora(salida);
-
-  let totalHoras = 0;
-  let totalTarifa = 0;
-
-  let actual = new Date(fechaEntrada);
-
-  while (actual < fechaSalida) {
-    const finDia = new Date(actual);
-    finDia.setHours(23, 59, 59, 999);
-    if (finDia > fechaSalida) {
-      finDia.setTime(fechaSalida.getTime());
-    }
-    const { horas, tarifa } = calcularTarifaDia(actual, finDia);
-
-    totalHoras += horas;
-    totalTarifa += tarifa;
-
-    actual = new Date(finDia);
-    actual.setMilliseconds(actual.getMilliseconds() + 1);
-  }
-
-  return { horas: totalHoras, tarifa: totalTarifa };
+// Redondea un número a dos decimales tipo financiero
+export function redondearMoneda(valor) {
+  return Math.round(valor * 100) / 100;
 }
 
-export function calcularTarifaDesglose(entrada, salida) {
-  const fechaEntrada = validarFechaHora(entrada);
-  const fechaSalida = validarFechaHora(salida);
+// Calcula tarifa total (sin desglose) entre entrada y salida
+export function calcularTarifa(entradaStr, salidaStr) {
+  const entrada = new Date(entradaStr);
+  const salida = new Date(salidaStr);
 
-  let actual = new Date(fechaEntrada);
+  const totalHoras = Math.ceil((salida - entrada) / (1000 * 60 * 60)); // redondeo hacia arriba
+  let tarifa = 0;
+
+  for (let i = 0; i < totalHoras; i++) {
+    const horaActual = new Date(entrada.getTime() + i * 60 * 60 * 1000);
+    const h = horaActual.getHours();
+    tarifa += (h >= 22 || h < 6) ? 6 : 10;
+  }
+
+  return { horas: totalHoras, tarifa: redondearMoneda(tarifa) };
+}
+
+// Calcula tarifa desglosada por día calendario, aplica tope diario
+export function calcularTarifaDesglose(entradaStr, salidaStr) {
+  const entrada = new Date(entradaStr);
+  const salida = new Date(salidaStr);
+
   const desglose = [];
+  let actual = new Date(entrada);
 
-  while (actual < fechaSalida) {
+  while (actual < salida) {
+    // fin del día calendario (23:59)
     const finDia = new Date(actual);
     finDia.setHours(23, 59, 59, 999);
-    if (finDia > fechaSalida) {
-        finDia.setTime(fechaSalida.getTime());
-      }
-    const { horas, tarifa } = calcularTarifaDia(actual, finDia);
 
+    // no pasarse del final real
+    const finIntervalo = finDia < salida ? finDia : salida;
+
+    // calcular horas y redondear
+    const horas = Math.ceil((finIntervalo - actual) / (1000 * 60 * 60));
+    let tarifa = 0;
+
+    for (let i = 0; i < horas; i++) {
+      const horaActual = new Date(actual.getTime() + i * 60 * 60 * 1000);
+      const h = horaActual.getHours();
+      tarifa += (h >= 22 || h < 6) ? 6 : 10;
+    }
+
+    // aplicar tope diario Bs 50
+    if (tarifa > 50) {
+      tarifa = 50;
+    }
     desglose.push({
       fecha: actual.toLocaleDateString('es-ES'),
       horas,
-      tarifa
+      tarifa: redondearMoneda(tarifa)
     });
 
-    actual = new Date(finDia);
-    actual.setMilliseconds(actual.getMilliseconds() + 1);
+    // pasar al siguiente día
+    actual = new Date(finDia.getTime() + 1); // +1 ms para pasar al siguiente día
   }
 
   return desglose;
