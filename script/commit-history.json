@@ -1,0 +1,21 @@
+[
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T03:37:17.000Z",
+      "message": "feat:validar ingreso de fecha y hora",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 80,
+      "additions": 57,
+      "deletions": 23,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 4,
+    "failed_tests": 0,
+    "conclusion": "success"
+  }
+]

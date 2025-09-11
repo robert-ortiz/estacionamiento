@@ -1,15 +1,19 @@
-import sumar from "./sumador";
+import { validarFechaHora } from './funciones.js';
 
-const first = document.querySelector("#primer-numero");
-const second = document.querySelector("#segundo-numero");
-const form = document.querySelector("#sumar-form");
-const div = document.querySelector("#resultado-div");
+const form = document.getElementById('form');
+const entradaInput = document.getElementById('entrada');
+const salidaInput = document.getElementById('salida');
+const div = document.getElementById('result');
 
-form.addEventListener("submit", (event) => {
+form.addEventListener('submit', (event) => {
   event.preventDefault();
 
-  const firstNumber = Number.parseInt(first.value);
-  const secondNumber = Number.parseInt(second.value);
+  try {
+    validarFechaHora(entradaInput.value);
+    validarFechaHora(salidaInput.value);
 
-  div.innerHTML = "<p>" + sumar(firstNumber, secondNumber) + "</p>";
+    div.innerHTML = '<p>Fechas válidas ✅</p>';
+  } catch (error) {
+    div.innerHTML = '<p style="color:red;">' + error.message + '</p>';
+  }
 });
