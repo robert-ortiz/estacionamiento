@@ -21,5 +21,16 @@ export function validarFechaHora(valor) {
     throw new Error('Fecha imposible');
   }
 
+  return date;
+}
+
+export function validarConsistenciaHoras(entrada, salida) {
+  const fechaEntrada = validarFechaHora(entrada);
+  const fechaSalida = validarFechaHora(salida);
+
+  if (fechaSalida < fechaEntrada) {
+    throw new Error('La hora de salida no puede ser anterior a la de entrada');
+  }
+
   return true;
 }

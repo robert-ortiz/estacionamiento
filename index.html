@@ -6,29 +6,29 @@
   <body>
     <h1>Calculadora de Tarifas</h1>
 
-  <form id="calc-form" novalidate>
-    <label for="entrada">Hora de entrada (YYYY-MM-DD HH:MM)</label>
-    <input id="entrada" name="entrada" type="datetime-local" required />
+    <form id="form" novalidate>
+      <label for="entrada">Hora de entrada</label>
+      <input id="entrada" name="entrada" type="datetime-local" required />
 
-    <label for="salida">Hora de salida (YYYY-MM-DD HH:MM)</label>
-    <input id="salida" name="salida" type="datetime-local" required />
+      <label for="salida">Hora de salida</label>
+      <input id="salida" name="salida" type="datetime-local" required />
 
-    <div id="form-errors"></div>
+      <div id="form-errors"></div>
 
-    <button id="btn-calc" type="button">Calcular</button>
-    <button id="btn-reset" type="reset">Reiniciar</button>
-  </form>
+      <button id="btn-calc" type="submit">Calcular</button>
+      <button id="btn-reset" type="reset">Reiniciar</button>
+    </form>
 
-  <section id="result-section" style="display:none;">
-    <h2>Resultado</h2>
-    <p>Total a pagar: <span id="total-amount">Bs 0.00</span></p>
+    <section id="result-section" style="display:none;">
+      <h2>Resultado</h2>
+      <p>Total a pagar: <span id="total-amount">Bs 0.00</span></p>
 
-    <div>
-      <p>Horas totales facturadas: <span id="horas-total">0</span></p>
-      <p>Horas diurnas facturadas: <span id="horas-diurnas">0</span></p>
-      <p>Horas nocturnas facturadas: <span id="horas-nocturnas">0</span></p>
-    </div>
-  </section>
+      <div>
+        <p>Horas totales facturadas: <span id="horas-total">0</span></p>
+        <p>Horas diurnas facturadas: <span id="horas-diurnas">0</span></p>
+        <p>Horas nocturnas facturadas: <span id="horas-nocturnas">0</span></p>
+      </div>
+    </section>
 
     <script type="module" src="./src/presenter.js"></script>
   </body>

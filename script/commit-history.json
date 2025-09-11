@@ -1,11 +1,11 @@
 [
   {
-    "sha": "HEAD",
+    "sha": "d0053f987ac7919773ffe2381cb738a8e5533a79",
     "author": "Robert",
     "commit": {
       "date": "2025-09-11T03:37:17.000Z",
       "message": "feat:validar ingreso de fecha y hora",
-      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/d0053f987ac7919773ffe2381cb738a8e5533a79"
     },
     "stats": {
       "total": 80,
@@ -15,6 +15,25 @@
     },
     "coverage": 100,
     "test_count": 4,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Robert",
+    "commit": {
+      "date": "2025-09-11T03:52:25.000Z",
+      "message": "feat: validar qu la hora de salida no sea anterior a la hora de entrada",
+      "url": "https://github.com/robert-ortiz/estacionamiento/commit/HEAD"
+    },
+    "stats": {
+      "total": 78,
+      "additions": 54,
+      "deletions": 24,
+      "date": "2025-09-11"
+    },
+    "coverage": 100,
+    "test_count": 7,
     "failed_tests": 0,
     "conclusion": "success"
   }
